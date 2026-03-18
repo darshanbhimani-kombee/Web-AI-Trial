@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering Menu - Bistro Box</title>
+    <meta name="description"
+        content="Order delicious catering for your corporate events, travel, or sport groups. Fresh, nutritious, and dietary friendly options available.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/catering.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="container-fluid navbar-expand-lg">
+            <div class="row">
+                <div class="col-6 col-lg-3 ">
+                    <div class="header-logo">
+                        <a href=""><img src="images-data/logo.svg" alt=""></a>
+                    </div>
+                </div>
+                <div class=" col-6 col-lg-9 d-flex justify-content-end align-items-center gap-3">
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar"
+                        aria-label="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <!-- Mobile Offcanvas Navigation -->
+                    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+                        aria-labelledby="offcanvasNavbarLabel">
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title logo-text" id="offcanvasNavbarLabel">BISTRO<br>BOX.</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                                <li class="nav-item"><a class="nav-link" href="index.html#catering">Catering</a></li>
+                                <li class="nav-item"><a class="nav-link" href="location.html">Airport Eateries</a></li>
+                                <li class="nav-item"><a class="nav-link" href="our-story.html">Our Story</a></li>
+                                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="basket-icon-wrapper">
+                        <span class="basket-badge">0</span>
+                        <img src="images-data/cart-icon.svg" alt="cart icon" class="basket-icon">
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="section-padding catering-padding">
+        <div class="container-fluid ">
+            <!-- Catering Tabs -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="catering-tabs">
+                        <button class="tab-item active">Morning</button>
+                        <button class="tab-item">Lunch</button>
+                        <button class="tab-item">Afternoon</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter and Sort Section -->
+            <div class="row mb-5">
+                <div class="col-12">
+                    <div class="filter-sort-panel" id="filterSortPanel">
+
+
+                        <div class="filter-content">
+                            <div class="row g-4">
+                                <!-- Dietary -->
+                                <div class="col-lg-3 col-md-6">
+                                    <h4 class="filter-group-title">Dietary</h4>
+                                    <div class="filter-options">
+                                        <label class="custom-radio">
+                                            <input type="radio" name="dietary">
+                                            <span class="radio-mark"></span>
+                                            <span class="dietary-badge-small pink">
+                                                <img src="images-data/no-gluten.svg" alt="GF">
+                                            </span>
+                                            Gluten Free
+                                        </label>
+                                        <label class="custom-radio">
+                                            <input type="radio" name="dietary">
+                                            <span class="radio-mark"></span>
+                                            <span class="dietary-badge-small blue">
+                                                <img src="images-data/no-dairy.svg" alt="DF">
+                                            </span>
+                                            Dairy Free
+                                        </label>
+                                        <label class="custom-radio">
+                                            <input type="radio" name="dietary">
+                                            <span class="radio-mark"></span>
+                                            <span class="dietary-badge-small green">
+                                                <img src="images-data/vegetarian.svg" alt="VG">
+                                            </span>
+                                            Vegetarian
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Packed -->
+                                <div class="col-lg-2 col-md-6">
+                                    <h4 class="filter-group-title">Packed</h4>
+                                    <div class="filter-options">
+                                        <label class="custom-radio">
+                                            <input type="radio" name="packed">
+                                            <span class="radio-mark"></span>
+                                            Individually Packed
+                                        </label>
+                                        <label class="custom-radio">
+                                            <input type="radio" name="packed">
+                                            <span class="radio-mark"></span>
+                                            Platter
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Sweet / Savoury -->
+                                <div class="col-lg-2 col-md-6">
+                                    <h4 class="filter-group-title">Sweet / Savoury</h4>
+                                    <div class="filter-options">
+                                        <label class="custom-radio">
+                                            <input type="radio" name="flavour">
+                                            <span class="radio-mark"></span>
+                                            Sweet
+                                        </label>
+                                        <label class="custom-radio">
+                                            <input type="radio" name="flavour">
+                                            <span class="radio-mark"></span>
+                                            Savoury
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Sort By -->
+                                <div class="col-lg-2 col-md-6 d-flex flex-column">
+                                    <h4 class="filter-group-title">Sort By</h4>
+                                    <div class="filter-options mb-auto">
+                                        <label class="custom-radio">
+                                            <input type="radio" name="sort" checked>
+                                            <span class="radio-mark"></span>
+                                            Recommended
+                                        </label>
+                                        <label class="custom-radio">
+                                            <input type="radio" name="sort">
+                                            <span class="radio-mark"></span>
+                                            Lowest Price
+                                        </label>
+                                        <label class="custom-radio">
+                                            <input type="radio" name="sort">
+                                            <span class="radio-mark"></span>
+                                            Highest Price
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-lg-3 col-md-6 d-flex flex-column justify-content-between">
+                                    <div class="d-flex justify-content-end">
+                                        <button class="filter-sort-btn" id="filterSortToggle">
+                                            FILTER & SORT
+                                            <span class="icon-down">
+                                                <img src="images-data/dark-pink-icon.svg" alt="">
+                                            </span>
+                                        </button>
+                                    </div>
+                                    <div class="d-flex justify-content-end mt-4">
+                                        <button class="clear-all-btn">
+                                            <span class="clear-icon">
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                                                    stroke="currentColor" stroke-width="3">
+                                                    <path d="M18 6L6 18M6 6l12 12" />
+                                                </svg>
+                                            </span>
+                                            Clear All
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="row ">
+                <!-- Product 1 -->
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="images-data/catering-product-1.webp" alt="Breakfast Burger" class="img-fluid"
+                                loading="lazy">
+                            <div class="dietary-badges">
+                                <span class="dietary-badge blue" title="No Dairy">
+                                    <img src="images-data/no-dairy.svg" alt="No Dairy" class="badge-icon">
+                                </span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Name of Product</h3>
+                            <p class="serves-info">Serves one person</p>
+                            <div class="product-price-action">
+                                <span class="product-price">$10</span>
+                                <div class="action-wrapper">
+                                    <div class="quantity-selector">
+                                        <button class="qty-btn btn-minus">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn btn-plus">+</button>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="images-data/catering-product-2.webp" alt="Salad Bowl" class="img-fluid"
+                                loading="lazy">
+                            <div class="dietary-badges">
+                                <span class="dietary-badge pink" title="No Added Gluten">
+                                    <img src="images-data/sec-2-img-2.webp" alt="Gluten Free" class="badge-icon">
+                                </span>
+                                <span class="dietary-badge blue" title="No Dairy">
+                                    <img src="images-data/sec-2-img-1.webp" alt="No Dairy" class="badge-icon">
+                                </span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Name of Product</h3>
+                            <p class="serves-info">Serves one person</p>
+                            <div class="product-price-action">
+                                <span class="product-price">$10</span>
+                                <div class="action-wrapper">
+                                    <div class="quantity-selector">
+                                        <button class="qty-btn btn-minus">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn btn-plus">+</button>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="images-data/catering-product-3.webp" alt="Bacon Quiche" class="img-fluid"
+                                loading="lazy">
+                            <div class="dietary-badges">
+                                <span class="dietary-badge pink" title="No Added Gluten">
+                                    <img src="images-data/sec-2-img-2.webp" alt="Gluten Free" class="badge-icon">
+                                </span>
+                                <span class="dietary-badge green" title="Vegetarian">
+                                    <img src="images-data/sec-2-img-4.webp" alt="Vegetarian" class="badge-icon">
+                                </span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Name of Product</h3>
+                            <p class="serves-info">Serves one person</p>
+                            <div class="product-price-action">
+                                <span class="product-price">$10</span>
+                                <div class="action-wrapper">
+                                    <div class="quantity-selector">
+                                        <button class="qty-btn btn-minus">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn btn-plus">+</button>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img-box">
+                            <img src="images-data/catering-product-4.webp" alt="Almond Croissant" class="img-fluid"
+                                loading="lazy">
+                            <div class="dietary-badges">
+                                <span class="dietary-badge green" title="Vegetarian">
+                                    <img src="images-data/sec-2-img-4.webp" alt="Vegetarian" class="badge-icon">
+                                </span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-name">Name of Product</h3>
+                            <p class="serves-info">Serves one person</p>
+                            <div class="product-price-action">
+                                <span class="product-price">$10</span>
+                                <div class="action-wrapper">
+                                    <div class="quantity-selector">
+                                        <button class="qty-btn btn-minus">-</button>
+                                        <span class="qty-value">1</span>
+                                        <button class="qty-btn btn-plus">+</button>
+                                    </div>
+                                    <button class="add-to-cart-btn">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Tour Group Banner Section -->
+            <div class="row mt-5 mb-5">
+                <div class="col-12">
+                    <div class="tour-group-banner">
+                        <div class="row align-items-center">
+                            <div class="col-lg-8">
+                                <p class="banner-text">Looking to pre-order for your group from our Airport Eateries
+                                    instead?</p>
+                            </div>
+                            <div class="col-lg-4 d-flex justify-content-lg-end justify-content-center mt-lg-0 mt-4">
+                                <a href="#" class="tour-group-btn">
+                                    TOUR GROUP ORDER FORM
+                                    <span class="btn-arrow-light">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                            xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M12 5V19M12 19L19 12M12 19L5 12" stroke="currentColor"
+                                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer section-padding-top">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Column 1: FIND US -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">FIND US</h4>
+                    <p class="footer-text">
+                        Auckland Domestic Terminal<br>
+                        (Arrivals & Departure)
+                    </p>
+                    <p class="footer-text">
+                        Auckland International Terminal
+                    </p>
+                    <p class="footer-text">
+                        Tōst – Tea & Toast Deli<br>
+                        (International Arrivals)
+                    </p>
+                </div>
+
+                <!-- Column 2: HOURS -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">HOURS</h4>
+                    <p class="footer-text">
+                        All sites are open<br>
+                        5am-8pm
+                    </p>
+                </div>
+
+                <!-- Column 3: CATERING -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">CATERING</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Morning</a></li>
+                        <li><a href="#">Lunch</a></li>
+                        <li><a href="#">Afternoon</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: ABOUT -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">ABOUT</h4>
+                    <ul class="footer-links">
+                        <li><a href="our-story.html">Our Story</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Locations</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row align-items-anchor-center  mt-5">
+                <div class="col-lg-6">
+                    <div class="footer-contact mb-5">
+                        <a href="#" class="instagram-icon me-3">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5a4.25 4.25 0 0 0-4.25 4.25v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.25-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z" />
+                            </svg>
+                        </a>
+                        <a href="mailto:info@bistrobox.co.nz" class="footer-email">info@bistrobox.co.nz</a>
+                    </div>
+                    <div class="footer-logo">
+                        BISTRO<br>BOX.
+                    </div>
+                </div>
+                <div class="col-lg-6 d-flex justify-content-end">
+                    <img src="images-data/sandwich-girl-illustration.svg" alt="Girl eating sandwich"
+                        class="footer-illustration">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story - Bistro Box</title>
+    <meta name="description" content="Learn more about our mission to provide good food on the move.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+
+    <header class="header">
+        <nav class="container-fluid navbar-expand-lg">
+            <div class="row">
+                <div class="col-6 col-lg-3 ">
+                    <div class="header-logo">
+                        <a href=""><img src="images-data/logo.svg" alt=""></a>
+                    </div>
+                </div>
+                <div class=" col-6 col-lg-9 d-flex justify-content-end align-items-center gap-3">
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar"
+                        aria-label="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <!-- Mobile Offcanvas Navigation -->
+                    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+                        aria-labelledby="offcanvasNavbarLabel">
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title logo-text" id="offcanvasNavbarLabel">BISTRO<br>BOX.</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                                <li class="nav-item"><a class="nav-link" href="index.html#catering">Catering</a></li>
+                                <li class="nav-item"><a class="nav-link" href="location.html">Airport Eateries</a></li>
+                                <li class="nav-item"><a class="nav-link" href="our-story.html">Our Story</a></li>
+                                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="basket-icon-wrapper">
+                        <span class="basket-badge">0</span>
+                        <img src="images-data/cart-icon.svg" alt="cart icon" class="basket-icon">
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- Our Story Hero Section -->
+    <section class="about-hero-section hero-section">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="hero-heading">Food made<br>for people on<br>the move.</h1>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image-wrapper">
+                        <img src="images-data/story-page/story-hero-section.webp" alt="Delicious sandwich"
+                            class="hero-main-img img-fluid" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section class="about-us-section section-padding">
+        <div class="container-fluid">
+            <!-- Top Heading -->
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-10 text-center">
+                    <h2 class="section-heading">Bistro Box began with a simple idea:<br>
+                        convenience shouldn’t come at the cost of quality.</h2>
+                </div>
+            </div>
+
+            <!-- Content Cards -->
+            <div class="row">
+                <!-- Left Info Card -->
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <div class="about-card about-card-pink">
+                        <h2 class="section-heading mb-4">Fresh food, made for busy <br> places.</h2>
+                        <p class="section-description">
+                            Starting in airport terminals, we set out to offer travellers a fresh,
+                            balanced alternative to packaged snacks and fast food.
+                        </p>
+                        <p class="section-description">
+                            We focus on real ingredients, thoughtful preparation, and clear dietary
+                            options; creating food that works for busy environments without
+                            feeling like a compromise.
+                        </p>
+                        <p class="section-description">
+                            From protein-packed salads to vegan wraps and low-gluten options, our
+                            offering is designed to suit a wide range of tastes and dietary needs.
+                        </p>
+                    </div>
+                </div>
+                <!-- Right Image Card -->
+                <div class="col-lg-6">
+                    <div class="about-card about-card-cream">
+                        <img src="images-data/story-page/story-section-2.webp" alt="Vege Pesto Pasta Salad"
+                            class="img-fluid rounded-4">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <!-- Partners Section -->
+    <section class="partners-section section-padding-bottom">
+        <div class="container-fluid">
+            <div class="row align-items-center mb-5">
+                <div class="col-lg-6">
+                    <h2 class="section-heading">Built with great partners.</h2>
+                </div>
+                <div class="col-lg-6">
+                    <p class="section-description">
+                        Alongside our own kitchen, we partner with a range of trusted New Zealand
+                        producers and brands who share our commitment to quality, sustainability, and
+                        great food.
+                    </p>
+                </div>
+            </div>
+
+            <div class="partners-slider-wrapper position-relative">
+                <div class="swiper partners-swiper">
+                    <div class="swiper-wrapper">
+                        <!-- slide 1 -->
+                        <div class="swiper-slide">
+                            <div class="partner-card">
+                                <div class="partner-img-box">
+                                    <img src="images-data/story-page/story-slider/story-slider-1.webp"
+                                        alt="Coffee Supreme">
+                                </div>
+                                <h3 class="partner-name">COFFEE SUPREME</h3>
+                            </div>
+                        </div>
+                        <!-- slide 2 -->
+                        <div class="swiper-slide">
+                            <div class="partner-card">
+                                <div class="partner-img-box">
+                                    <img src="images-data/story-page/story-slider/story-slider-2.webp"
+                                        alt="Homegrown Juices">
+                                </div>
+                                <h3 class="partner-name">HOMEGROWN JUICES</h3>
+                            </div>
+                        </div>
+                        <!-- slide 3 -->
+                        <div class="swiper-slide">
+                            <div class="partner-card">
+                                <div class="partner-img-box">
+                                    <img src="images-data/story-page/story-slider/story-slider-3.webp" alt="Weka Bars">
+                                </div>
+                                <h3 class="partner-name">WEKA BARS</h3>
+                            </div>
+                        </div>
+                        <!-- slide 4 -->
+                        <div class="swiper-slide">
+                            <div class="partner-card">
+                                <div class="partner-img-box">
+                                    <img src="images-data/story-page/story-slider/story-slider-4.webp"
+                                        alt="Nothing Naughty">
+                                </div>
+                                <h3 class="partner-name">NOTHING NAUGHTY</h3>
+                            </div>
+                        </div>
+                        <!-- slide 5 -->
+                        <div class="swiper-slide">
+                            <div class="partner-card">
+                                <div class="partner-img-box">
+                                    <img src="images-data/story-page/story-slider/story-slider-5.webp" alt="Partner 5">
+                                </div>
+                                <h3 class="partner-name">PREMIUM BAKES</h3>
+                            </div>
+                        </div>
+                        <!-- slide 6 -->
+                        <div class="swiper-slide">
+                            <div class="partner-card">
+                                <div class="partner-img-box">
+                                    <img src="images-data/story-page/story-slider/story-slider-6.webp" alt="Partner 6">
+                                </div>
+                                <h3 class="partner-name">FRESH SNACKS</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slider Navigation -->
+                <div class="slider-nav-container">
+                    <div class="swiper-button-prev partner-prev"><img src="images-data/light-pink-arrow.svg" alt="">
+                    </div>
+                    <div class="swiper-button-next partner-next"><img src="images-data/light-pink-arrow.svg" alt="">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sustainability Section -->
+    <section class="sustainability-section section-padding-bottom">
+        <div class="container-fluid">
+            <div class="sustainability-card">
+                <div class="row align-items-start">
+                    <div class="col-lg-6">
+                        <h2 class="section-heading mb-5">Good food should be good <br> for the future too.</h2>
+                        <div class="sustainability-img-box text-center text-lg-start">
+                            <img src="images-data/story-page/good-food-section-img.webp" alt="Sustainability Bowls"
+                                class="img-fluid">
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <div class="sustainability-content ps-lg-5 mt-5 mt-lg-0">
+                            <p class="section-description fw-bold">
+                                At Bistro Box sustainability isn’t a separate initiative, it’s part of
+                                how we make everyday decisions.
+                            </p>
+                            <p class="section-description">
+                                We prioritise eco-friendly packaging, source locally where possible,
+                                and work with partners who share our commitment to responsible
+                                production and quality ingredients
+                            </p>
+                            <p class="section-description">
+                                By supporting New Zealand producers and reducing waste wherever we
+                                can, we aim to minimise our environmental impact while delivering
+                                fresh, convenient food. It’s an ongoing journey, one that allows our
+                                customers to enjoy their meals knowing they’re supporting a business
+                                that values thoughtful choices and a healthier future.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section section-padding">
+        <div class="container-fluid">
+            <div class="row align-items-center">
+                <!-- Product Image -->
+                <div class="col-lg-6 delicious-cookie">
+                    <div class="product-image-wrapper">
+                        <img src="images-data/sec-2-img.webp" alt="delicious cookie with white chocolate"
+                            class="product-img" loading="lazy">
+                    </div>
+                </div>
+                <!-- Features Grid -->
+                <div class="col-lg-1"></div>
+                <div class="col-lg-4">
+                    <div class="features-grid">
+                        <div class="row">
+                            <!-- Feature 1 -->
+                            <div class="col-md-6 mb-4">
+                                <div class="feature-card">
+                                    <div class="feature-img-wrapper accent-blue">
+                                        <img src="images-data/sec-2-img-1.webp" alt="Made fresh daily"
+                                            class="feature-img" loading="lazy">
+                                    </div>
+                                    <p class="feature-text">Made fresh daily</p>
+                                </div>
+                            </div>
+                            <!-- Feature 2 -->
+                            <div class="col-md-6 mb-4">
+                                <div class="feature-card">
+                                    <div class="feature-img-wrapper">
+                                        <img src="images-data/sec-2-img-2.webp" alt="Dietary friendly"
+                                            class="feature-img" loading="lazy">
+                                    </div>
+                                    <p class="feature-text">Dietary friendly</p>
+                                </div>
+                            </div>
+                            <!-- Feature 3 -->
+                            <div class="col-md-6 mb-4">
+                                <div class="feature-card">
+                                    <div class="feature-img-wrapper">
+                                        <img src="images-data/sec-2-img-3.webp" alt="Proudly locally owned"
+                                            class="feature-img" loading="lazy">
+                                    </div>
+                                    <p class="feature-text">Proudly locally owned</p>
+                                </div>
+                            </div>
+                            <!-- Feature 4 -->
+                            <div class="col-md-6 mb-4">
+                                <div class="feature-card">
+                                    <div class="feature-img-wrapper">
+                                        <img src="images-data/sec-2-img-4.webp" alt="Healthy and tasty"
+                                            class="feature-img" loading="lazy">
+                                    </div>
+                                    <p class="feature-text">Healthy and tasty</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="section-padding">
+        <div class="container-fluid text-center">
+            <h2 class="section-heading mb-5">
+                From airport gates to meeting rooms, we exist to make <br>
+                fresh, healthy and tasty food easier to access.
+            </h2>
+            <div class="cta-buttons-wrapper d-flex flex-wrap justify-content-center gap-4">
+                <a href="#" class="orange-btn  ">
+                    ORDER CATERING
+                    <span class="btn-arrow"><img src="images-data/orange-arrow.svg" alt=""></span>
+                </a>
+                <a href="#" class="primary-btn dark-pink-btn">
+                    FIND AIRPORT EATERIES
+                    <span class="btn-arrow"><img src="images-data/pink-arrow.svg" alt=""></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer class="footer section-padding-top">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Column 1: FIND US -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">FIND US</h4>
+                    <p class="footer-text">
+                        Auckland Domestic Terminal<br>
+                        (Arrivals & Departure)
+                    </p>
+                    <p class="footer-text">
+                        Auckland International Terminal
+                    </p>
+                    <p class="footer-text footer-text-blue">
+                        Tōst – Tea & Toast Deli<br>
+                        (International Arrivals)
+                    </p>
+                </div>
+
+                <!-- Column 2: HOURS -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">HOURS</h4>
+                    <p class="footer-text">
+                        Bistro Box<br>
+                        5am-8pm
+                    </p>
+                    <p class="footer-text footer-text-blue">
+                        Tōst <br>
+                        Open 5am-9:30pm
+                    </p>
+                </div>
+
+                <!-- Column 3: CATERING -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">CATERING</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Morning</a></li>
+                        <li><a href="#">Lunch</a></li>
+                        <li><a href="#">Afternoon</a></li>
+                    </ul>
+                    <div class="footer-links">
+                        <a href="#" class="tour-group-link ">
+                            <span class="tour-group-arrow"><img class="img-fluid" src="images-data/tour-group-icon.svg"
+                                    alt=""></span>
+                            Tour Group Order Form
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 4: ABOUT -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">ABOUT</h4>
+                    <ul class="footer-links">
+                        <li><a href="our-story.html">Our Story</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Locations</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row align-items-anchor-center  mt-5">
+                <div class="col-lg-6">
+                    <div class="footer-contact mb-5">
+                        <a href="#" class="instagram-icon me-3">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5a4.25 4.25 0 0 0-4.25 4.25v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.25-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z" />
+                            </svg>
+                        </a>
+                        <a href="mailto:info@bistrobox.co.nz" class="footer-email">info@bistrobox.co.nz</a>
+                    </div>
+                    <div class="footer-logo">
+                        <a href=""><img src="images-data/logo.svg" alt=""></a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-flex justify-content-end">
+                    <img src="images-data/sandwich-girl-illustration.svg" alt="Girl eating sandwich"
+                        class="footer-illustration">
+                </div>
+            </div>
+        </div>
+        <!-- Footer Illustration -->
+
+    </footer>
+
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

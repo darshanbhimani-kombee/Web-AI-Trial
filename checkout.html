@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Bistro Box</title>
+    <meta name="description" content="Complete your Bistro Box order securely.">
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <nav class="container-fluid navbar-expand-lg">
+            <div class="row">
+                <div class="col-6 col-lg-3 ">
+                    <div class="header-logo">
+                        <a href=""><img src="images-data/logo.svg" alt=""></a>
+                    </div>
+                </div>
+                <div class=" col-6 col-lg-9 d-flex justify-content-end align-items-center gap-3">
+                    <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas"
+                        data-bs-target="#offcanvasNavbar" aria-controls="offcanvasNavbar"
+                        aria-label="Toggle navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <!-- Mobile Offcanvas Navigation -->
+                    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar"
+                        aria-labelledby="offcanvasNavbarLabel">
+                        <div class="offcanvas-header">
+                            <h5 class="offcanvas-title logo-text" id="offcanvasNavbarLabel">BISTRO<br>BOX.</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="offcanvas-body">
+                            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                                <li class="nav-item"><a class="nav-link" href="index.html#catering">Catering</a></li>
+                                <li class="nav-item"><a class="nav-link" href="location.html">Airport Eateries</a></li>
+                                <li class="nav-item"><a class="nav-link" href="our-story.html">Our Story</a></li>
+                                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="basket-icon-wrapper">
+                        <span class="basket-badge">0</span>
+                        <img src="images-data/cart-icon.svg" alt="cart icon" class="basket-icon">
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="">
+        <div class="section-padding-top-100 section-padding">
+            <div class="container-fluid ">
+                <div class="row">
+                    <!-- Checkout Steps Column -->
+                    <div class="col-lg-8">
+                        <div class="accordion checkout-accordion" id="checkoutAccordion">
+
+                            <!-- Step 1: Your Email -->
+                            <div class="checkout-step-box accordion-item mb-4 border-0">
+                                <div class="step-header d-flex justify-content-between align-items-center">
+                                    <h2 class="step-title">Your Email</h2>
+                                    <button class="step-edit-link" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseEmail" aria-expanded="true"
+                                        aria-controls="collapseEmail">Edit</button>
+                                </div>
+                                <div id="collapseEmail" class="accordion-collapse collapse show"
+                                    data-bs-parent="#checkoutAccordion">
+                                    <div class="step-content pt-4">
+                                        <div class="mb-3">
+                                            <label for="emailInput" class="form-label checkout-label">Email</label>
+                                            <input type="email" class="form-control checkout-input" id="emailInput"
+                                                placeholder="kamyabali.momin@kombee.com">
+                                            <p class="input-note mt-2">You'll receive receipts and notifications at this
+                                                email</p>
+                                        </div>
+                                        <div class="form-check mb-4">
+                                            <input class="form-check-input" type="checkbox" id="newsSignup" checked>
+                                            <label class="form-check-label checkout-label" for="newsSignup">
+                                                Sign up to receive news and updates
+                                            </label>
+                                        </div>
+                                        <button class="primary-btn dark-pink-btn w-100" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseDelivery">CONTINUE</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 2: Delivery -->
+                            <div class="checkout-step-box accordion-item mb-4 border-0">
+                                <div class="step-header d-flex justify-content-between align-items-center">
+                                    <h2 class="step-title">Delivery</h2>
+                                    <button class="step-edit-link collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseDelivery" aria-expanded="false"
+                                        aria-controls="collapseDelivery">Edit</button>
+                                </div>
+                                <div id="collapseDelivery" class="accordion-collapse collapse"
+                                    data-bs-parent="#checkoutAccordion">
+                                    <div class="step-content pt-4">
+                                        <div class="delivery-details-info mb-4">
+                                            <div class="row mb-3">
+                                                <div class="col-6">
+                                                    <p class="info-label">PICKUP</p>
+                                                    <p class="info-value">Bistro Box Locations</p>
+                                                </div>
+                                                <div class="col-6 text-end">
+                                                    <p class="info-label">Store pickup</p>
+                                                    <p class="info-value">FREE</p>
+                                                </div>
+                                            </div>
+                                            <p class="delivery-address-info">
+                                                Auckland International Airport Bistro Box<br>
+                                                Cannan Belova Gate 16 Ray Emery Drive, Mangere, Auckland 2022 Auckland
+                                                Domestic Airport Arrivals & Departures Ray Emery Drive, Mangere,
+                                                Auckland
+                                                2022
+                                            </p>
+                                        </div>
+                                        <button class="primary-btn dark-pink-btn w-100" data-bs-toggle="collapse"
+                                            data-bs-target="#collapseDateLocation">CONTINUE</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 3: Date and Location -->
+                            <div class="checkout-step-box accordion-item mb-4 border-0">
+                                <div class="step-header d-flex justify-content-between align-items-center">
+                                    <h2 class="step-title">Date and Location</h2>
+                                    <button class="step-edit-link collapsed" data-bs-toggle="collapse"
+                                        data-bs-target="#collapseDateLocation" aria-expanded="false"
+                                        aria-controls="collapseDateLocation">Edit</button>
+                                </div>
+                                <div id="collapseDateLocation" class="accordion-collapse collapse"
+                                    data-bs-parent="#checkoutAccordion">
+                                    <div class="step-content pt-4">
+                                        <p class="step-note mb-3">Date of Pick-Up | Note - Order must be made a minimum
+                                            of
+                                            2h Hours prior to travel pick up*</p>
+                                        <div class="row mb-4">
+                                            <div class="col-4">
+                                                <input type="text" class="form-control checkout-input" placeholder="MM">
+                                            </div>
+                                            <div class="col-4">
+                                                <input type="text" class="form-control checkout-input" placeholder="DD">
+                                            </div>
+                                            <div class="col-4">
+                                                <input type="text" class="form-control checkout-input"
+                                                    placeholder="YYYY">
+                                            </div>
+                                        </div>
+
+                                        <p class="input-label-bold mb-2">Time of Pick-Up*</p>
+                                        <p class="step-note mb-2">What time do you wish to collect your order?</p>
+                                        <div class="row mb-4">
+                                            <div class="col-3">
+                                                <input type="text" class="form-control checkout-input"
+                                                    placeholder="Hour">
+                                            </div>
+                                            <div class="col-3">
+                                                <input type="text" class="form-control checkout-input"
+                                                    placeholder="Minute">
+                                            </div>
+                                            <div class="col-3">
+                                                <input type="text" class="form-control checkout-input"
+                                                    placeholder="Second">
+                                            </div>
+                                            <div class="col-3">
+                                                <select class="form-select checkout-input">
+                                                    <option selected>AM</option>
+                                                    <option>PM</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <p class="input-label-bold mb-2">What Bistro Box Location do you wish to collect
+                                            your order from?*</p>
+                                        <select class="form-select checkout-input mb-4">
+                                            <option selected>Domestic Arrivals</option>
+                                            <option>International Departures</option>
+                                        </select>
+
+                                        <button class="primary-btn dark-pink-btn w-100">CONTINUE</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 4: Payment (Locked) -->
+                            <div class="checkout-step-box mb-4 locked-step">
+                                <div class="step-header d-flex justify-content-between align-items-center">
+                                    <h2 class="step-title">Payment</h2>
+                                    <i class="fa-solid fa-lock step-icon"></i>
+                                </div>
+                                <div class="step-content">
+                                    <p class="locked-note">Transactions are secure and encrypted.</p>
+                                </div>
+                            </div>
+
+                            <!-- Step 5: Review & Purchase (Locked) -->
+                            <div class="checkout-step-box locked-step">
+                                <div class="step-header">
+                                    <h2 class="step-title">Review & Purchase</h2>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary Column -->
+                    <div class="col-lg-4">
+                        <div class="summary-card-pink">
+                            <h2 class="summary-card-title mb-4">Order Summary</h2>
+
+                            <div class="summary-items-list mb-4">
+                                <!-- Summary Item 1 -->
+                                <div class="summary-item d-flex align-items-start mb-4">
+                                    <div class="summary-item-img-wrapper">
+                                        <img src="images-data/catering-product-1.png" alt="product"
+                                            class="summary-item-img">
+                                        <span class="item-qty-badge">1</span>
+                                    </div>
+                                    <div class="summary-item-info flex-grow-1 ms-3">
+                                        <div class="d-flex justify-content-between">
+                                            <h3 class="summary-item-name">Salad</h3>
+                                            <p class="summary-item-price">$13.90</p>
+                                        </div>
+                                        <p class="summary-item-variant">Flavour: Roast Vege Quinoa Salad</p>
+                                        <div class="d-flex justify-content-between align-items-center mt-2">
+                                            <p class="summary-item-qty">Qty 1</p>
+                                            <button class="summary-item-remove">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Summary Item 2 -->
+                                <div class="summary-item d-flex align-items-start mb-4">
+                                    <div class="summary-item-img-wrapper">
+                                        <img src="images-data/catering-product-2.png" alt="product"
+                                            class="summary-item-img">
+                                        <span class="item-qty-badge">1</span>
+                                    </div>
+                                    <div class="summary-item-info flex-grow-1 ms-3">
+                                        <div class="d-flex justify-content-between">
+                                            <h3 class="summary-item-name">Breakfast / Snack Cups</h3>
+                                            <p class="summary-item-price">$11.50</p>
+                                        </div>
+                                        <p class="summary-item-variant">Options: Granola & Trioka Greek Yoghurt</p>
+                                        <div class="d-flex justify-content-between align-items-center mt-2">
+                                            <p class="summary-item-qty">Qty 1</p>
+                                            <button class="summary-item-remove">Remove</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="summary-breakdown pt-4 border-top">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <span class="breakdown-label">Subtotal</span>
+                                    <span class="breakdown-value">$25.40</span>
+                                </div>
+                                <div class="d-flex justify-content-between mb-4">
+                                    <span class="breakdown-label">Tax</span>
+                                    <span class="breakdown-value">$0.00</span>
+                                </div>
+                                <div class="d-flex justify-content-between breakdown-total border-top pt-3 mb-4">
+                                    <span class="total-label">Total</span>
+                                    <span class="total-value">$25.40</span>
+                                </div>
+                            </div>
+
+                            <div class="summary-footer text-center pt-3 border-top">
+                                <p class="secure-checkout-text">
+                                    <i class="fa-solid fa-lock me-2"></i> SECURE SSL CHECKOUT
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer section-padding-top">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Column 1: FIND US -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">FIND US</h4>
+                    <p class="footer-text">
+                        Auckland Domestic Terminal<br>
+                        (Arrivals & Departure)
+                    </p>
+                    <p class="footer-text">
+                        Auckland International Terminal
+                    </p>
+                    <p class="footer-text footer-text-blue">
+                        Tōst – Tea & Toast Deli<br>
+                        (International Arrivals)
+                    </p>
+                </div>
+
+                <!-- Column 2: HOURS -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">HOURS</h4>
+                    <p class="footer-text">
+                        Bistro Box<br>
+                        5am-8pm
+                    </p>
+                    <p class="footer-text footer-text-blue">
+                        Tōst <br>
+                        Open 5am-9:30pm
+                    </p>
+                </div>
+
+                <!-- Column 3: CATERING -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">CATERING</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Morning</a></li>
+                        <li><a href="#">Lunch</a></li>
+                        <li><a href="#">Afternoon</a></li>
+                    </ul>
+                    <div class="footer-links">
+                        <a href="#" class="tour-group-link ">
+                            <span class="tour-group-arrow"><img class="img-fluid" src="images-data/tour-group-icon.svg"
+                                    alt=""></span>
+                            Tour Group Order Form
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Column 4: ABOUT -->
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <h4 class="footer-heading">ABOUT</h4>
+                    <ul class="footer-links">
+                        <li><a href="our-story.html">Our Story</a></li>
+                        <li><a href="#">Sustainability</a></li>
+                        <li><a href="#">FAQs</a></li>
+                        <li><a href="#">Locations</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row align-items-anchor-center  mt-5">
+                <div class="col-lg-6">
+                    <div class="footer-contact mb-5">
+                        <a href="#" class="instagram-icon me-3">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 1.5a4.25 4.25 0 0 0-4.25 4.25v8.5a4.25 4.25 0 0 0 4.25 4.25h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5a4.25 4.25 0 0 0-4.25-4.25h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm5.25-.75a.75.75 0 1 1 0 1.5.75.75 0 0 1 0-1.5z" />
+                            </svg>
+                        </a>
+                        <a href="mailto:info@bistrobox.co.nz" class="footer-email">info@bistrobox.co.nz</a>
+                    </div>
+                    <div class="footer-logo">
+                        <a href=""><img src="images-data/logo.svg" alt=""></a>
+                    </div>
+                </div>
+                <div class="col-lg-6 d-flex justify-content-end">
+                    <img src="images-data/sandwich-girl-illustration.svg" alt="Girl eating sandwich"
+                        class="footer-illustration">
+                </div>
+            </div>
+        </div>
+        <!-- Footer Illustration -->
+
+    </footer>
+
+
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

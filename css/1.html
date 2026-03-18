@@ -1,0 +1,430 @@
+<?php
+/**
+ * Checkout Form
+ *
+ * This template can be overridden by copying it to yourtheme/woocommerce/checkout/form-checkout.php.
+ *
+ * @see https://woocommerce.com/document/template-structure/
+ * @package WooCommerce\Templates
+ * @version 9.4.0
+ */
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+do_action('woocommerce_before_checkout_form', $checkout);
+
+// If checkout registration is disabled and not logged in, the user cannot checkout.
+if (!$checkout->is_registration_enabled() && $checkout->is_registration_required() && !is_user_logged_in()) {
+    echo esc_html(apply_filters('woocommerce_checkout_must_be_logged_in_message', __('You must be logged in to checkout.', 'woocommerce')));
+    return;
+}
+
+$is_logged_in = is_user_logged_in();
+// $min_date = date('Y-m-d', strtotime('+1 day')); // 24 hours ahead
+$min_date = date('Y-m-d'); // Allowed from today (JS handles the 2-hour buffer)
+
+// Time options logic 
+$allowed_times = [];
+$start = strtotime('04:30');
+$end = strtotime('20:00');
+$step_time = 30 * 60; // 30 minutes
+
+for ($t = $start; $t <= $end; $t += $step_time) {
+    $time_label = date('g:i A', $t);
+    $allowed_times[$time_label] = $time_label;
+}
+
+// Pickup locations logic 
+$pickup_locations = get_posts([
+    'post_type' => 'pickup_location',
+    'posts_per_page' => -1,
+    'orderby' => 'title',
+    'order' => 'ASC'
+]);
+$pickup_location_options = ['' => 'Select Pickup Location'];
+foreach ($pickup_locations as $loc) {
+    $pickup_location_options[$loc->ID] = $loc->post_title;
+}
+?>
+
+<form name="checkout" method="post" class="checkout woocommerce-checkout"
+    action="<?php echo esc_url(wc_get_checkout_url()); ?>" enctype="multipart/form-data">
+
+    <div class="section-padding-top-100 section-padding">
+        <div class="container-fluid">
+            <div class="row">
+                <!-- Checkout Steps Column -->
+                <div class="col-lg-8">
+                    <div class="accordion checkout-accordion" id="checkoutAccordion">
+
+                        <!-- Step 1: Your Email -->
+                        <div class="checkout-step-box accordion-item mb-4 border-0" id="step-email">
+                            <div class="step-header d-flex justify-content-between align-items-center">
+                                <h2 class="step-title">
+                                    <?php esc_html_e('Your Email', 'bistrobox-theme'); ?>
+                                </h2>
+                                <button type="button" class="step-edit-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseEmail" aria-expanded="true"
+                                    aria-controls="collapseEmail"><span> <svg xmlns="http://www.w3.org/2000/svg"
+                                            width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <g clip-path="url(#clip0_27_548)">
+                                                <path
+                                                    d="M0.512333 16C0.379414 16 0.249103 15.9478 0.15283 15.8508C0.026619 15.7246 -0.0243127 15.5414 0.0191655 15.3685L0.97432 11.5347C0.99668 11.4451 1.04289 11.363 1.10798 11.2979L11.8604 0.545497C12.5876 -0.181832 13.7715 -0.181832 14.4988 0.545497L15.458 1.50475C16.1854 2.23208 16.1854 3.41593 15.458 4.14313L4.70575 14.8955C4.64053 14.9606 4.55842 15.0075 4.46898 15.0292L0.63519 15.9844C0.594445 15.9953 0.553699 16 0.512333 16ZM1.92687 11.9173L1.21047 14.7924L4.08562 14.076L14.7389 3.42338C15.0693 3.09295 15.0693 2.55431 14.7389 2.22388L13.7797 1.26463C13.4486 0.933571 12.9098 0.934192 12.5802 1.26463L1.92687 11.9173Z"
+                                                    fill="#222222" />
+                                                <path
+                                                    d="M13.4439 5.94461C13.3136 5.94461 13.1833 5.89504 13.0843 5.79541L10.2058 2.91753C10.0069 2.71865 10.0069 2.39641 10.2058 2.19765C10.4046 1.99889 10.7268 1.99889 10.9256 2.19765L13.8042 5.07628C14.0029 5.27504 14.0029 5.59728 13.8042 5.79603C13.7037 5.89504 13.5735 5.94461 13.4439 5.94461Z"
+                                                    fill="#222222" />
+                                                <path
+                                                    d="M4.34619 15.0426C4.21588 15.0426 4.08569 14.993 3.98668 14.8933L1.10805 12.0148C0.909295 11.8159 0.909295 11.4936 1.10805 11.2949C1.30681 11.0961 1.62905 11.0961 1.82793 11.2949L4.70643 14.1735C4.90519 14.3723 4.90519 14.6945 4.70643 14.8933C4.60668 14.993 4.4765 15.0426 4.34619 15.0426Z"
+                                                    fill="#222222" />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_27_548">
+                                                    <rect width="16" height="16" fill="white" />
+                                                </clipPath>
+                                            </defs>
+                                        </svg> </span>
+                                    <?php esc_html_e('Edit', 'bistrobox-theme'); ?>
+                                </button>
+                            </div>
+                            <div id="collapseEmail" class="accordion-collapse collapse show"
+                                data-bs-parent="#checkoutAccordion">
+                                <div class="step-content pt-4">
+                                    <?php
+                                    woocommerce_form_field('billing_email', [
+                                        'type' => 'email',
+                                        'label' => __('Email', 'woocommerce'),
+                                        'required' => true,
+                                        'class' => ['mb-3'],
+                                        'label_class' => ['form-label', 'checkout-label'],
+                                        'input_class' => ['form-control', 'checkout-input'],
+                                        'placeholder' => 'your@email.com',
+                                        'description' => __("You'll receive receipts and notifications at this email", 'bistrobox-theme'),
+                                    ], $checkout->get_value('billing_email'));
+
+                                    woocommerce_form_field('ms_newsletter', [
+                                        'type' => 'checkbox',
+                                        'label' => __('Sign up to receive news and updates', 'bistrobox-theme'),
+                                        'class' => ['form-check', 'mb-4'],
+                                        'input_class' => ['form-check-input'],
+                                        'label_class' => ['form-check-label', 'checkout-label'],
+                                        'default' => 1,
+                                    ], $checkout->get_value('ms_newsletter'));
+
+                                    if (!$is_logged_in && $checkout->is_registration_enabled()) {
+                                        woocommerce_form_field('account_password', [
+                                            'type' => 'password',
+                                            'label' => __('Create Password', 'woocommerce'),
+                                            'required' => true,
+                                            'class' => ['form-row-wide'],
+                                        ], $checkout->get_value('account_password'));
+                                    }
+                                    ?>
+                                    <button type="button" class="primary-btn dark-pink-btn w-100 continue-step"
+                                        data-next="collapseDelivery">
+                                        <?php esc_html_e('Continue', 'bistrobox-theme'); ?>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Delivery -->
+                        <div class=" checkout-step-box accordion-item mb-4 border-0 locked-step" id="step-delivery">
+                            <div class="step-header d-flex justify-content-between align-items-center">
+                                <h2 class="step-title">
+                                    <?php esc_html_e('Delivery', 'bistrobox-theme'); ?>
+                                </h2>
+                                <button type="button" class="step-edit-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseDelivery" aria-expanded="false"
+                                    aria-controls="collapseDelivery"><span> <svg xmlns="http://www.w3.org/2000/svg"
+                                            width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <g clip-path="url(#clip0_27_548)">
+                                                <path
+                                                    d="M0.512333 16C0.379414 16 0.249103 15.9478 0.15283 15.8508C0.026619 15.7246 -0.0243127 15.5414 0.0191655 15.3685L0.97432 11.5347C0.99668 11.4451 1.04289 11.363 1.10798 11.2979L11.8604 0.545497C12.5876 -0.181832 13.7715 -0.181832 14.4988 0.545497L15.458 1.50475C16.1854 2.23208 16.1854 3.41593 15.458 4.14313L4.70575 14.8955C4.64053 14.9606 4.55842 15.0075 4.46898 15.0292L0.63519 15.9844C0.594445 15.9953 0.553699 16 0.512333 16ZM1.92687 11.9173L1.21047 14.7924L4.08562 14.076L14.7389 3.42338C15.0693 3.09295 15.0693 2.55431 14.7389 2.22388L13.7797 1.26463C13.4486 0.933571 12.9098 0.934192 12.5802 1.26463L1.92687 11.9173Z"
+                                                    fill="#222222" />
+                                                <path
+                                                    d="M13.4439 5.94461C13.3136 5.94461 13.1833 5.89504 13.0843 5.79541L10.2058 2.91753C10.0069 2.71865 10.0069 2.39641 10.2058 2.19765C10.4046 1.99889 10.7268 1.99889 10.9256 2.19765L13.8042 5.07628C14.0029 5.27504 14.0029 5.59728 13.8042 5.79603C13.7037 5.89504 13.5735 5.94461 13.4439 5.94461Z"
+                                                    fill="#222222" />
+                                                <path
+                                                    d="M4.34619 15.0426C4.21588 15.0426 4.08569 14.993 3.98668 14.8933L1.10805 12.0148C0.909295 11.8159 0.909295 11.4936 1.10805 11.2949C1.30681 11.0961 1.62905 11.0961 1.82793 11.2949L4.70643 14.1735C4.90519 14.3723 4.90519 14.6945 4.70643 14.8933C4.60668 14.993 4.4765 15.0426 4.34619 15.0426Z"
+                                                    fill="#222222" />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_27_548">
+                                                    <rect width="16" height="16" fill="white" />
+                                                </clipPath>
+                                            </defs>
+                                        </svg> </span>
+                                    <?php esc_html_e('Edit', 'bistrobox-theme'); ?>
+                                </button>
+                            </div>
+                            <div id="collapseDelivery" class="accordion-collapse collapse"
+                                data-bs-parent="#checkoutAccordion">
+                                <div class="step-content pt-4">
+                                    <?php
+                                    // Integrating pickup location field
+                                    woocommerce_form_field('pickup_location', [
+                                        'type' => 'select',
+                                        'label' => __('Store Pickup', 'bistrobox-theme'),
+                                        'required' => true,
+                                        'class' => ['mb-4'],
+                                        'label_class' => ['form-label', 'checkout-label'],
+                                        'input_class' => ['form-select checkout-input'],
+                                        'options' => $pickup_location_options,
+                                    ], $checkout->get_value('pickup_location'));
+                                    ?>
+                                    <div class="delivery-details-info mb-4 mt-3">
+                                        <div class="row mb-3">
+                                            <div class="col-6">
+                                                <p class="info-label">
+                                                    <?php esc_html_e('PICKUP', 'bistrobox-theme'); ?>
+                                                </p>
+                                                <p class="info-value">
+                                                    <?php esc_html_e('Bistro Box Locations', 'bistrobox-theme'); ?>
+                                                </p>
+                                            </div>
+                                            <div class="col-6 text-end">
+                                                <p class="info-label">
+                                                    <?php esc_html_e('Store pickup', 'bistrobox-theme'); ?>
+                                                </p>
+                                                <p class="info-value">
+                                                    <?php esc_html_e('FREE', 'bistrobox-theme'); ?>
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <!-- <p class="delivery-address-info">
+                                            Auckland International Airport Bistro Box<br>
+                                            Cannan Belova Gate 16 Ray Emery Drive, Mangere, Auckland 2022 Auckland
+                                            Domestic Airport Arrivals & Departures Ray Emery Drive, Mangere,
+                                            Auckland
+                                            2022
+                                        </p> -->
+                                    </div>
+                                    <button type="button" class="primary-btn dark-pink-btn w-100 continue-step"
+                                        data-next="collapseDateLocation">
+                                        <?php esc_html_e('Continue', 'bistrobox-theme'); ?>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Date and Location -->
+                        <div class="checkout-step-box accordion-item mb-4 border-0 locked-step" id="step-date-location">
+                            <div class="step-header d-flex justify-content-between align-items-center">
+                                <h2 class="step-title">
+                                    <?php esc_html_e('Date and Location', 'bistrobox-theme'); ?>
+                                </h2>
+                                <button type="button" class="step-edit-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseDateLocation" aria-expanded="false"
+                                    aria-controls="collapseDateLocation"><span> <svg xmlns="http://www.w3.org/2000/svg"
+                                            width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                            <g clip-path="url(#clip0_27_548)">
+                                                <path
+                                                    d="M0.512333 16C0.379414 16 0.249103 15.9478 0.15283 15.8508C0.026619 15.7246 -0.0243127 15.5414 0.0191655 15.3685L0.97432 11.5347C0.99668 11.4451 1.04289 11.363 1.10798 11.2979L11.8604 0.545497C12.5876 -0.181832 13.7715 -0.181832 14.4988 0.545497L15.458 1.50475C16.1854 2.23208 16.1854 3.41593 15.458 4.14313L4.70575 14.8955C4.64053 14.9606 4.55842 15.0075 4.46898 15.0292L0.63519 15.9844C0.594445 15.9953 0.553699 16 0.512333 16ZM1.92687 11.9173L1.21047 14.7924L4.08562 14.076L14.7389 3.42338C15.0693 3.09295 15.0693 2.55431 14.7389 2.22388L13.7797 1.26463C13.4486 0.933571 12.9098 0.934192 12.5802 1.26463L1.92687 11.9173Z"
+                                                    fill="#222222" />
+                                                <path
+                                                    d="M13.4439 5.94461C13.3136 5.94461 13.1833 5.89504 13.0843 5.79541L10.2058 2.91753C10.0069 2.71865 10.0069 2.39641 10.2058 2.19765C10.4046 1.99889 10.7268 1.99889 10.9256 2.19765L13.8042 5.07628C14.0029 5.27504 14.0029 5.59728 13.8042 5.79603C13.7037 5.89504 13.5735 5.94461 13.4439 5.94461Z"
+                                                    fill="#222222" />
+                                                <path
+                                                    d="M4.34619 15.0426C4.21588 15.0426 4.08569 14.993 3.98668 14.8933L1.10805 12.0148C0.909295 11.8159 0.909295 11.4936 1.10805 11.2949C1.30681 11.0961 1.62905 11.0961 1.82793 11.2949L4.70643 14.1735C4.90519 14.3723 4.90519 14.6945 4.70643 14.8933C4.60668 14.993 4.4765 15.0426 4.34619 15.0426Z"
+                                                    fill="#222222" />
+                                            </g>
+                                            <defs>
+                                                <clipPath id="clip0_27_548">
+                                                    <rect width="16" height="16" fill="white" />
+                                                </clipPath>
+                                            </defs>
+                                        </svg> </span>
+                                    <?php esc_html_e('Edit', 'bistrobox-theme'); ?>
+                                </button>
+                            </div>
+                            <div id="collapseDateLocation" class="accordion-collapse collapse"
+                                data-bs-parent="#checkoutAccordion">
+                                <div class="step-content pt-4">
+                                    <div class="row mb-4">
+
+                                        <?php
+                                        $lead_time_hours = get_option('ms_pickup_lead_time', 2);
+                                        $lead_time_label = sprintf(__('Note - Order must be made a minimum of %d Hours prior to travel pick up.', 'bistrobox-theme'), $lead_time_hours);
+
+                                        woocommerce_form_field('preorder_date', [
+                                            'type' => 'date',
+                                            'label' => __('Date of Pick-Up ' . $lead_time_label, 'bistrobox-theme'),
+                                            'required' => true,
+                                            // 'class' => ['form-row-wide'],
+                                            'input_class' => ['form-control checkout-input'],
+                                            'label_class' => ['form-label checkout-label'],
+                                            'custom_attributes' => [
+                                                'min' => $min_date,
+                                            ],
+                                            'description' => $lead_time_label,
+                                        ], $checkout->get_value('preorder_date'));
+                                        ?>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <?php
+
+                                        woocommerce_form_field('preorder_time', [
+                                            'type' => 'select',
+                                            'label' => __('Time of Pick-Up', 'bistrobox-theme'),
+                                            'required' => true,
+                                            // 'class' => ['form-row-wide'],
+                                            'input_class' => ['form-select checkout-input'],
+                                            'label_class' => ['form-label checkout-label'],
+                                            'options' => array_merge(['' => __('Select Time', 'bistrobox-theme')], $allowed_times),
+                                            'description' => __('What time do you wish to collect your order?', 'bistrobox-theme'),
+                                        ], $checkout->get_value('preorder_time'));
+                                        ?>
+                                    </div>
+                                    <div class="row mb-4">
+                                        <?php
+                                        woocommerce_form_field('pickup_zone', [
+                                            'type' => 'select',
+                                            'label' => __('What Bistro Box Location do you wish to collect your order from?', 'bistrobox-theme'),
+                                            'required' => true,
+                                            // 'class' => ['form-row-wide'],
+                                            'input_class' => ['form-select checkout-input'],
+                                            'label_class' => ['input-label-bold mb-2'],
+                                            'options' => ['' => __('Select Pickup Zone', 'bistrobox-theme')],
+                                        ], $checkout->get_value('pickup_zone'));
+                                        ?>
+                                    </div>
+                                    <button type="button" class="primary-btn dark-pink-btn w-100 continue-step"
+                                        data-next="collapsePayment">
+                                        <?php esc_html_e('Continue', 'bistrobox-theme'); ?>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Payment -->
+                        <div class="checkout-step-box accordion-item mb-4 border-0 locked-step" id="step-payment">
+                            <div class="step-header d-flex justify-content-between align-items-center">
+                                <h2 class="step-title">
+                                    <?php esc_html_e('Payment', 'bistrobox-theme'); ?> <br><span
+                                        class="locked-note">Transactions are secure and encrypted. </span>
+                                </h2>
+                                <!--<p class="locked-note">Transactions are secure and encrypted.</p>-->
+                                <button type="button" class="step-edit-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapsePayment" aria-expanded="false"
+                                    aria-controls="collapsePayment"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                        height="16" viewBox="0 0 16 16" fill="none">
+                                        <g clip-path="url(#clip0_27_548)">
+                                            <path
+                                                d="M0.512333 16C0.379414 16 0.249103 15.9478 0.15283 15.8508C0.026619 15.7246 -0.0243127 15.5414 0.0191655 15.3685L0.97432 11.5347C0.99668 11.4451 1.04289 11.363 1.10798 11.2979L11.8604 0.545497C12.5876 -0.181832 13.7715 -0.181832 14.4988 0.545497L15.458 1.50475C16.1854 2.23208 16.1854 3.41593 15.458 4.14313L4.70575 14.8955C4.64053 14.9606 4.55842 15.0075 4.46898 15.0292L0.63519 15.9844C0.594445 15.9953 0.553699 16 0.512333 16ZM1.92687 11.9173L1.21047 14.7924L4.08562 14.076L14.7389 3.42338C15.0693 3.09295 15.0693 2.55431 14.7389 2.22388L13.7797 1.26463C13.4486 0.933571 12.9098 0.934192 12.5802 1.26463L1.92687 11.9173Z"
+                                                fill="#222222" />
+                                            <path
+                                                d="M13.4439 5.94461C13.3136 5.94461 13.1833 5.89504 13.0843 5.79541L10.2058 2.91753C10.0069 2.71865 10.0069 2.39641 10.2058 2.19765C10.4046 1.99889 10.7268 1.99889 10.9256 2.19765L13.8042 5.07628C14.0029 5.27504 14.0029 5.59728 13.8042 5.79603C13.7037 5.89504 13.5735 5.94461 13.4439 5.94461Z"
+                                                fill="#222222" />
+                                            <path
+                                                d="M4.34619 15.0426C4.21588 15.0426 4.08569 14.993 3.98668 14.8933L1.10805 12.0148C0.909295 11.8159 0.909295 11.4936 1.10805 11.2949C1.30681 11.0961 1.62905 11.0961 1.82793 11.2949L4.70643 14.1735C4.90519 14.3723 4.90519 14.6945 4.70643 14.8933C4.60668 14.993 4.4765 15.0426 4.34619 15.0426Z"
+                                                fill="#222222" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_27_548">
+                                                <rect width="16" height="16" fill="white" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                    <?php esc_html_e('Edit', 'bistrobox-theme'); ?>
+                                </button>
+                                <i class="fa-solid fa-lock step-icon"></i>
+                            </div>
+                            <div id="collapsePayment" class="accordion-collapse collapse"
+                                data-bs-parent="#checkoutAccordion">
+
+
+                                <div class="step-content pt-4">
+
+                                    <div id="customer_details" class="mt-4">
+                                        <?php do_action('woocommerce_checkout_billing'); ?>
+                                        <?php do_action('woocommerce_checkout_shipping'); ?>
+                                    </div>
+                                    <div id="order_payment">
+                                        <?php woocommerce_checkout_payment(); ?>
+                                    </div>
+                                    <button type="button" class="primary-btn dark-pink-btn w-100 continue-step mt-4"
+                                        data-next="collapseReview">
+                                        <?php esc_html_e('Continue', 'bistrobox-theme'); ?>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Review & Purchase -->
+                        <div class="checkout-step-box accordion-item mb-4 border-0 locked-step" id="step-review">
+                            <div class="step-header d-flex justify-content-between align-items-center">
+                                <h2 class="step-title">
+                                    <?php esc_html_e('Review & Purchase', 'bistrobox-theme'); ?>
+                                </h2>
+                                <button type="button" class="step-edit-link collapsed" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseReview" aria-expanded="false"
+                                    aria-controls="collapseReview"><svg xmlns="http://www.w3.org/2000/svg" width="16"
+                                        height="16" viewBox="0 0 16 16" fill="none">
+                                        <g clip-path="url(#clip0_27_548)">
+                                            <path
+                                                d="M0.512333 16C0.379414 16 0.249103 15.9478 0.15283 15.8508C0.026619 15.7246 -0.0243127 15.5414 0.0191655 15.3685L0.97432 11.5347C0.99668 11.4451 1.04289 11.363 1.10798 11.2979L11.8604 0.545497C12.5876 -0.181832 13.7715 -0.181832 14.4988 0.545497L15.458 1.50475C16.1854 2.23208 16.1854 3.41593 15.458 4.14313L4.70575 14.8955C4.64053 14.9606 4.55842 15.0075 4.46898 15.0292L0.63519 15.9844C0.594445 15.9953 0.553699 16 0.512333 16ZM1.92687 11.9173L1.21047 14.7924L4.08562 14.076L14.7389 3.42338C15.0693 3.09295 15.0693 2.55431 14.7389 2.22388L13.7797 1.26463C13.4486 0.933571 12.9098 0.934192 12.5802 1.26463L1.92687 11.9173Z"
+                                                fill="#222222" />
+                                            <path
+                                                d="M13.4439 5.94461C13.3136 5.94461 13.1833 5.89504 13.0843 5.79541L10.2058 2.91753C10.0069 2.71865 10.0069 2.39641 10.2058 2.19765C10.4046 1.99889 10.7268 1.99889 10.9256 2.19765L13.8042 5.07628C14.0029 5.27504 14.0029 5.59728 13.8042 5.79603C13.7037 5.89504 13.5735 5.94461 13.4439 5.94461Z"
+                                                fill="#222222" />
+                                            <path
+                                                d="M4.34619 15.0426C4.21588 15.0426 4.08569 14.993 3.98668 14.8933L1.10805 12.0148C0.909295 11.8159 0.909295 11.4936 1.10805 11.2949C1.30681 11.0961 1.62905 11.0961 1.82793 11.2949L4.70643 14.1735C4.90519 14.3723 4.90519 14.6945 4.70643 14.8933C4.60668 14.993 4.4765 15.0426 4.34619 15.0426Z"
+                                                fill="#222222" />
+                                        </g>
+                                        <defs>
+                                            <clipPath id="clip0_27_548">
+                                                <rect width="16" height="16" fill="white" />
+                                            </clipPath>
+                                        </defs>
+                                    </svg>
+                                    <?php esc_html_e('Edit', 'bistrobox-theme'); ?>
+                                </button>
+                            </div>
+                            <div id="collapseReview" class="accordion-collapse collapse"
+                                data-bs-parent="#checkoutAccordion">
+                                <div class="step-content pt-4 text-center">
+                                    <p class="mb-4">
+                                        <?php esc_html_e('Please review your order summary on the right before completing your purchase.', 'bistrobox-theme'); ?>
+                                    </p>
+
+                                    <div class="ms-checkout-submit-area text-start">
+                                        <?php wc_get_template('checkout/terms.php'); ?>
+
+                                        <?php do_action('woocommerce_review_order_before_submit'); ?>
+
+                                        <?php
+                                        $order_button_text = apply_filters('woocommerce_order_button_text', __('PLACE ORDER', 'woocommerce'));
+                                        echo apply_filters('woocommerce_order_button_html', '<button type="submit" class="primary-btn dark-pink-btn w-100" name="woocommerce_checkout_place_order" id="place_order" value="' . esc_attr($order_button_text) . '" data-value="' . esc_attr($order_button_text) . '">' . esc_html($order_button_text) . '</button>');
+                                        ?>
+
+                                        <?php do_action('woocommerce_review_order_after_submit'); ?>
+
+                                        <?php wp_nonce_field('woocommerce-process_checkout', 'woocommerce-process-checkout-nonce'); ?>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Order Summary Column -->
+                <div class="col-lg-4">
+                    <?php do_action('woocommerce_checkout_before_order_review_heading'); ?>
+
+                    <div id="order_review" class="woocommerce-checkout-review-order">
+                        <?php do_action('woocommerce_checkout_order_review'); ?>
+                    </div>
+
+                    <?php do_action('woocommerce_checkout_after_order_review'); ?>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</form>
+
+<?php do_action('woocommerce_after_checkout_form', $checkout); ?>

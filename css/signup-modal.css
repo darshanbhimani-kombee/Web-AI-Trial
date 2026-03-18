@@ -1,0 +1,175 @@
+/* signup-modal.css */
+.modal-dialog {
+    padding: 30px;
+    border-radius: 20px;
+}
+
+.modal-content {
+    border-radius: 20px !important;
+}
+
+.signup-modal-content {
+    /* Using home-hero-bg as a fallback wavy background */
+    background: url('../images-data/home-hero-bg.webp') center/cover no-repeat;
+    background-color: #fce8db;
+    /* Fallback color */
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Close button - Orange circle with white X */
+.signup-modal-close {
+    position: absolute;
+    top: 40px;
+    left: 40px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: #F85A2B;
+    border: none;
+    color: white;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+}
+
+.signup-modal-close:hover {
+    background-color: #d8451b;
+}
+
+/* Left illustration side */
+.signup-modal-left {
+    align-items: flex-end;
+    /* Align to bottom */
+    justify-content: center;
+    position: relative;
+    padding-top: 70px;
+}
+
+.signup-modal-illustration {
+    max-width: 90%;
+    max-height: 85vh;
+    /* Keep it nicely inside the screen */
+    margin-bottom: 0;
+}
+
+/* Right white box form container */
+.signup-modal-right {
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    width: 100%;
+    max-width: 600px;
+}
+
+.signup-modal-body {
+    padding: 200px 48px 60px 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 600px;
+    overflow-y: auto;
+
+}
+
+/* Typography styles matching the design */
+.signup-modal-title {
+    font-size: 56px;
+    font-weight: 800;
+    /* Extra bold */
+    color: #F85A2B;
+    margin-bottom: 24px;
+    letter-spacing: -1px;
+    font-family: var(--font-family-base, 'Poppins', sans-serif);
+}
+
+.signup-modal-subtitle {
+    font-size: 30px;
+    font-weight: 700;
+    color: #000000;
+    margin-bottom: 12px;
+}
+
+.signup-modal-desc {
+    font-size: 22px;
+    color: #F85A2B;
+    margin-bottom: 32px;
+    line-height: 1.5;
+}
+
+.signup-modal-link {
+    color: #F85A2B;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.signup-modal-link:hover {
+    color: #d8451b;
+}
+
+/* Form Styles */
+.signup-form {
+    width: 100%;
+}
+
+.signup-form-label {
+    font-size: 18px;
+    font-weight: 500;
+    color: #000000;
+    margin-bottom: 8px;
+}
+
+.signup-input {
+    background-color: #F5F5F5;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 18px;
+    color: #333333;
+    height: 48px;
+    box-shadow: none !important;
+}
+
+.signup-input::placeholder {
+    color: #999999;
+
+}
+
+.signup-input:focus {
+    background-color: #EEEEEE;
+    outline: none;
+    border: none;
+}
+
+.signup-modal-body a.orange-btn {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    padding: 8px 0;
+}
+
+/* Responsive calculations */
+@media (max-width: 768px) {
+    .signup-modal-close {
+        top: 20px;
+        left: 20px;
+    }
+
+    .signup-modal-body {
+        padding: 40px 24px;
+    }
+
+    .signup-modal-title {
+        font-size: 40px;
+    }
+
+    .signup-modal-right {
+        margin-top: 60px;
+        /* Space for close button if needed */
+    }
+}
